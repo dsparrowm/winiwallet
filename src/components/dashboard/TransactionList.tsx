@@ -2,11 +2,12 @@ import { Badge } from "@/components/common/Badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/common/Card";
 import { useWalletStore } from "@/store/useWalletStore";
 import { formatCurrency } from "@/utils/format";
-import { format, parseISO, isWithinInterval } from "date-fns";
+import { format, parseISO, isWithinInterval, startOfDay, endOfDay } from "date-fns";
 import { TransactionFilters } from "./TransactionFilters";
 import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
 import { cn } from "@/utils/cn";
-import { useMemo } from "react";
+import { useMemo, useState, useEffect } from "react";
+import { Button } from "@/components/common/Button";
 
 export const TransactionList = () => {
     const { transactions, accounts, filter } = useWalletStore();
@@ -47,22 +48,46 @@ export const TransactionList = () => {
 
             if (filter.dateRange.from && filter.dateRange.to) {
                 const txDate = parseISO(tx.date);
-                matchesDate = isWithinInterval(txDate, { start: parseISO(filter.dateRange.from), end: parseISO(filter.dateRange.to) });
+                const start = startOfDay(parseISO(filter.dateRange.from));
+                const end = endOfDay(parseISO(filter.dateRange.to));
+                matchesDate = isWithinInterval(txDate, { start, end });
             }
 
             return matchesSearch && matchesCategory && matchesDate;
         });
     }, [transactionsWithBalance, filter]);
 
+    const [currentPage, setCurrentPage] = useState(1);
+    const itemsPerPage = 5;
+
+    // Reset to first page when filters change
+    useEffect(() => {
+        setCurrentPage(1);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [filter]);
+
+    // Calculate pagination details
+    const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage);
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const paginatedTransactions = filteredTransactions.slice(startIndex, startIndex + itemsPerPage);
+
+    const handlePrevious = () => {
+        setCurrentPage(prev => Math.max(prev - 1, 1));
+    };
+
+    const handleNext = () => {
+        setCurrentPage(prev => Math.min(prev + 1, totalPages));
+    };
+
     return (
-        <Card className="h-full">
+        <Card className="h-full flex flex-col">
             <CardHeader className="flex flex-col space-y-4 md:flex-row md:items-center md:justify-between md:space-y-0">
                 <CardTitle>Transactions</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 flex-1 flex flex-col">
                 <TransactionFilters />
 
-                <div className="rounded-md border">
+                <div className="rounded-md border flex-1">
                     <div className="relative w-full overflow-auto">
                         <table className="w-full caption-bottom text-sm text-left">
                             <thead className="[&_tr]:border-b">
@@ -75,14 +100,14 @@ export const TransactionList = () => {
                                 </tr>
                             </thead>
                             <tbody className="[&_tr:last-child]:border-0">
-                                {filteredTransactions.length === 0 ? (
+                                {paginatedTransactions.length === 0 ? (
                                     <tr>
                                         <td colSpan={5} className="p-4 text-center text-muted-foreground">
                                             No transactions found.
                                         </td>
                                     </tr>
                                 ) : (
-                                    filteredTransactions.map((tx) => (
+                                    paginatedTransactions.map((tx) => (
                                         <tr key={tx.id} className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
                                             <td className="p-4 align-middle font-medium">{format(parseISO(tx.date), "MMM d, yyyy")}</td>
                                             <td className="p-4 align-middle">
@@ -120,6 +145,33 @@ export const TransactionList = () => {
                         </table>
                     </div>
                 </div>
+
+                {/* Pagination Controls */}
+                {filteredTransactions.length > 0 && (
+                    <div className="flex items-center justify-between py-2">
+                        <div className="text-sm text-muted-foreground">
+                            Page {currentPage} of {totalPages || 1}
+                        </div>
+                        <div className="flex items-center space-x-2">
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={handlePrevious}
+                                disabled={currentPage === 1}
+                            >
+                                Previous
+                            </Button>
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={handleNext}
+                                disabled={currentPage === totalPages}
+                            >
+                                Next
+                            </Button>
+                        </div>
+                    </div>
+                )}
             </CardContent>
         </Card>
     );

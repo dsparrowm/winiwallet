@@ -43,5 +43,95 @@
         "amount": 50000,
         "type": "debit",
         "accountId": "acc_1"
+    },
+    {
+        "id": "tx_6",
+        "date": "2025-12-08T19:30:00Z",
+        "merchant": "Amazon",
+        "category": "Shopping",
+        "amount": 12500,
+        "type": "debit",
+        "accountId": "acc_1"
+    },
+    {
+        "id": "tx_7",
+        "date": "2025-12-07T13:00:00Z",
+        "merchant": "Dominos Pizza",
+        "category": "Food",
+        "amount": 6000,
+        "type": "debit",
+        "accountId": "acc_1"
+    },
+    {
+        "id": "tx_8",
+        "date": "2025-12-05T09:15:00Z",
+        "merchant": "Upwork",
+        "category": "Income",
+        "amount": 150000,
+        "type": "credit",
+        "accountId": "acc_1"
+    },
+    {
+        "id": "tx_9",
+        "date": "2025-12-04T16:45:00Z",
+        "merchant": "Eko Electricity",
+        "category": "Utilities",
+        "amount": 10000,
+        "type": "debit",
+        "accountId": "acc_1"
+    },
+    {
+        "id": "tx_10",
+        "date": "2025-12-03T11:20:00Z",
+        "merchant": "Spotify",
+        "category": "Entertainment",
+        "amount": 1200,
+        "type": "debit",
+        "accountId": "acc_1"
+    },
+    {
+        "id": "tx_11",
+        "date": "2025-12-02T14:10:00Z",
+        "merchant": "Shoprite",
+        "category": "Groceries",
+        "amount": 45000,
+        "type": "debit",
+        "accountId": "acc_1"
+    },
+    {
+        "id": "tx_12",
+        "date": "2025-12-01T08:00:00Z",
+        "merchant": "Data Subscription",
+        "category": "Utilities",
+        "amount": 5000,
+        "type": "debit",
+        "accountId": "acc_1"
+    },
+    {
+        "id": "tx_13",
+        "date": "2025-11-28T18:30:00Z",
+        "merchant": "Cinema",
+        "category": "Entertainment",
+        "amount": 8000,
+        "type": "debit",
+        "accountId": "acc_1"
+    },
+    {
+        "id": "tx_14",
+        "date": "2025-11-25T10:00:00Z",
+        "merchant": "Freelance Gig",
+        "category": "Income",
+        "amount": 50000,
+        "type": "credit",
+        "accountId": "acc_1"
+    },
+    {
+        "id": "tx_15",
+        "date": "2025-11-20T15:45:00Z",
+        "merchant": "Gym Membership",
+        "category": "Health",
+        "amount": 15000,
+        "type": "debit",
+        "accountId": "acc_1"
     }
 ]
