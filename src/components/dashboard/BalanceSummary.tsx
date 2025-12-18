@@ -1,0 +1,63 @@
+import { Card, CardContent } from "@/components/common/Card";
+import { formatCurrency } from "@/utils/format";
+import { ArrowUpRight, ArrowDownLeft, Wallet } from "lucide-react";
+
+import type { Account } from "@/types";
+
+interface BalanceSummaryProps {
+    accounts: Account[];
+    income: number;
+    expenses: number;
+    currency?: string;
+}
+
+export const BalanceSummary = ({ accounts, income, expenses, currency = "NGN" }: BalanceSummaryProps) => {
+    const totalBalance = accounts.reduce((sum, acc) => sum + acc.balance, 0);
+
+    return (
+        <div className="grid gap-4 md:grid-cols-3">
+            <Card className="bg-primary text-primary-foreground">
+                <CardContent className="p-6">
+                    <div className="flex items-center justify-between space-y-0 pb-2">
+                        <p className="text-sm font-medium opacity-90">Total Balance</p>
+                        <Wallet className="h-4 w-4 opacity-75" />
+                    </div>
+                    <div className="text-2xl font-bold mb-4">{formatCurrency(totalBalance, currency)}</div>
+
+                    <div className="space-y-1">
+                        {accounts.map((acc) => (
+                            <div key={acc.id} className="flex justify-between text-sm opacity-85">
+                                <span>{acc.name}</span>
+                                <span className="font-medium">{formatCurrency(acc.balance, acc.currency)}</span>
+                            </div>
+                        ))}
+                    </div>
+                </CardContent>
+            </Card>
+
+            <Card>
+                <CardContent className="p-6">
+                    <div className="flex items-center justify-between space-y-0 pb-2">
+                        <p className="text-sm font-medium text-muted-foreground">Income</p>
+                        <div className="rounded-full bg-green-100 p-1 dark:bg-green-900">
+                            <ArrowDownLeft className="h-4 w-4 text-green-600 dark:text-green-400" />
+                        </div>
+                    </div>
+                    <div className="text-2xl font-bold text-green-600 dark:text-green-400">{formatCurrency(income, currency)}</div>
+                </CardContent>
+            </Card>
+
+            <Card>
+                <CardContent className="p-6">
+                    <div className="flex items-center justify-between space-y-0 pb-2">
+                        <p className="text-sm font-medium text-muted-foreground">Expenses</p>
+                        <div className="rounded-full bg-red-100 p-1 dark:bg-red-900">
+                            <ArrowUpRight className="h-4 w-4 text-red-600 dark:text-red-400" />
+                        </div>
+                    </div>
+                    <div className="text-2xl font-bold text-red-600 dark:text-red-400">{formatCurrency(expenses, currency)}</div>
+                </CardContent>
+            </Card>
+        </div>
+    );
+};
